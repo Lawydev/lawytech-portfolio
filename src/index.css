@@ -1,22 +1,53 @@
 @import "tailwindcss";
-
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
-/* Define your custom theme variables here */
+/* =========================
+   THEME VARIABLES
+========================= */
 @theme {
   --font-sans: 'Poppins', ui-sans-serif, system-ui;
-  
-  /* Replace these hex codes with your actual project colors */
-  --color-primary: #0f172a; 
+
+  --color-primary: #0f172a;
   --color-accent: #38bdf8;
 }
 
-/* Base Styles */
-@layer base {
-  html {
-    scroll-behavior: smooth;
-  }
+/* =========================
+   GLOBAL RESET (VERY IMPORTANT)
+========================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden; /* 🔥 PREVENT LEFT/RIGHT SCROLL */
+  scroll-behavior: smooth;
+}
+
+#root {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Prevent media overflow */
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* =========================
+   BASE STYLES
+========================= */
+@layer base {
   body {
     background-color: var(--color-primary);
     color: white;
@@ -24,7 +55,9 @@
   }
 }
 
-/* Reusable Components */
+/* =========================
+   COMPONENTS
+========================= */
 @layer components {
   .container-custom {
     @apply max-w-7xl mx-auto px-6;
@@ -33,73 +66,35 @@
   .btn-primary {
     @apply bg-[--color-accent] text-[--color-primary] px-6 py-3 rounded-full font-semibold hover:scale-105 transition duration-300;
   }
-}
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 
-/* Gradient Text Animation */
+  .glass {
+    @apply bg-white/60 backdrop-blur-lg border border-white/30 shadow-xl;
+  }
+}
+
+/* =========================
+   UTILITIES / ANIMATIONS
+========================= */
 @layer utilities {
+  /* Gradient Animation */
   .animate-gradient {
     background-size: 200% 200%;
     animation: gradientMove 6s ease infinite;
   }
 
   @keyframes gradientMove {
-    0% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-    100% {
-      background-position: 0% 50%;
-    }
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
   }
-}
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@layer utilities {
+  /* Floating Animation */
   .animate-float {
     animation: float 6s ease-in-out infinite;
   }
 
   @keyframes float {
-    0%, 100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-12px);
-    }
-  }
-}
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@layer utilities {
-  .animate-gradient {
-    background-size: 200% 200%;
-    animation: gradientMove 6s ease infinite;
-  }
-
-  @keyframes gradientMove {
-    0% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-    100% {
-      background-position: 0% 50%;
-    }
-  }
-}
-@layer components {
-  .glass {
-    @apply bg-white/60 backdrop-blur-lg border border-white/30 shadow-xl;
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
   }
 }
